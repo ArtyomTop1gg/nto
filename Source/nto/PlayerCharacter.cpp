@@ -38,21 +38,16 @@ void APlayerCharacter::onClick()
 		FVector WorldLocation, WorldDirection;
 		PlayerController->DeprojectMousePositionToWorld(WorldLocation, WorldDirection);
 
-		FHitResult hitResult;
+		FHitResult HitResult;
 
-		if (GetWorld()->LineTraceSingleByChannel(hitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
+		if (GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
 		{
-			AActor* OverlappedActor = hitResult.GetActor();
+			AActor* OverlappedActor = HitResult.GetActor();
 
 			for (FInteractableObject Object : Objects)
 			{
 				if (OverlappedActor->GetClass() == Object.Object && Object.Widget)
 				{
-					if (Widget)
-					{
-						Widget->RemoveFromParent();
-					}
-
 					Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
 					Widget->AddToViewport();
 
