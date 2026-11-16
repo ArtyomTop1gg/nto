@@ -1,0 +1,14 @@
+{
+	"Targets": [
+		{
+			"Name": "nto",
+			"Path": "..\\Source\\nto.Target.cs",
+			"Type": "Game"
+		},
+		{
+			"Name": "ntoEditor",
+			"Path": "..\\Source\\ntoEditor.Target.cs",
+			"Type": "Editor"
+		}
+	]
+}
