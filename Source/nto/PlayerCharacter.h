@@ -4,6 +4,7 @@
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
 #include "Blueprint/UserWidget.h"
+#include "Data.h"
 #include "Kismet/GameplayStatics.h"
 #include "PlayerCharacter.generated.h"
 
@@ -38,13 +39,43 @@ protected:
 	UPROPERTY(EditAnywhere)
 	class UCameraComponent* Camera;
 
+	FTimerHandle TimerHandle;
+	int Time;
+
 	UPROPERTY(EditAnywhere)
 	TArray<FInteractableObject> Objects;
 
-	UPROPERTY()
+	UPROPERTY(EditAnywhere)
+	TArray<FTransmission> PossibleDailyTransmissions;
+	UPROPERTY(EditAnywhere)
+	TArray<FTransmission> PossibleRandomEvents;
+
+	UPROPERTY(EditAnywhere)
+	int RandomEventsQuantity = 1;
+	int RandomEventsIndex;
+
+	UPROPERTY(EditAnywhere)
+	bool isRandomEventsQuantityRandom = false;
+	UPROPERTY(EditAnywhere)
+	int RandomEventsQuantityMin = 1;
+	UPROPERTY(EditAnywhere)
+	int RandomEventsQuantityMax = 2;
+
+	UPROPERTY(EditAnywhere)
+	int WorkTime = 120;
+	UPROPERTY(EditAnywhere)
+	int Days = 5;
+
 	UUserWidget* Widget;
+
+	UData* Data;
 
 	APlayerController* PlayerController;
 
+	void StartDay();
+
+	void onTimer();
+
 	void onClick();
+	void onEscape();
 };

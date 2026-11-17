@@ -32,6 +32,12 @@
     <Filter Include="Source\nto">
       <UniqueIdentifier>{5BC2ED3E-F5B2-3452-B7C6-168AFB91A04F}</UniqueIdentifier>
     </Filter>
+    <ClCompile Include="..\..\Source\nto\Data.cpp">
+      <Filter>Source\nto</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\nto\Data.h">
+      <Filter>Source\nto</Filter>
+    </ClInclude>
     <None Include="..\..\Source\nto\nto.Build.cs">
       <Filter>Source\nto</Filter>
     </None>

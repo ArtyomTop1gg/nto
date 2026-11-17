@@ -16,6 +16,10 @@ void APlayerCharacter::BeginPlay()
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 
 	PlayerController->bShowMouseCursor = true;
+
+	Data = Cast<UData>(GetWorld()->GetGameInstance());
+
+	StartDay();
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -29,31 +33,92 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 	PlayerInputComponent->BindAction("Click", IE_Released, this, &APlayerCharacter::onClick);
+	PlayerInputComponent->BindAction("Escape", IE_Released, this, &APlayerCharacter::onEscape);
+}
+
+void APlayerCharacter::StartDay()
+{
+	if (PossibleDailyTransmissions.Num() > 0)
+	{
+		Data->DailyTransmission = PossibleDailyTransmissions[Data->Day];
+	}
+
+	if (PossibleRandomEvents.Num() > 0)
+	{
+		if (isRandomEventsQuantityRandom)
+		{
+			RandomEventsQuantity = FMath::RandRange(RandomEventsQuantityMin, RandomEventsQuantityMax);
+		}
+
+		for (int i = 0; i < RandomEventsQuantity; i++)
+		{
+			Data->RandomEvents.Add(PossibleDailyTransmissions[RandomEventsIndex]);
+			RandomEventsIndex++;
+		}
+	}
+
+	Data->Day++;
+
+	if (Days > PossibleDailyTransmissions.Num())
+	{
+		Days = PossibleDailyTransmissions.Num();
+	}
+
+	if (Data->Day == Days)
+	{
+
+	}
+	else
+	{
+		GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &APlayerCharacter::onTimer, 1, true);
+	}
+}
+
+void APlayerCharacter::onTimer()
+{
+	Time++;
+
+	if (Time == WorkTime)
+	{
+		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+	}
+
+	UE_LOG(LogTemp, Warning, TEXT("%d"), Time);
 }
 
 void APlayerCharacter::onClick()
 {
-	if (!Widget || !Widget->IsInViewport())
+	FVector WorldLocation, WorldDirection;
+	PlayerController->DeprojectMousePositionToWorld(WorldLocation, WorldDirection);
+
+	FHitResult HitResult;
+
+	if (GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
 	{
-		FVector WorldLocation, WorldDirection;
-		PlayerController->DeprojectMousePositionToWorld(WorldLocation, WorldDirection);
+		AActor* OverlappedActor = HitResult.GetActor();
 
-		FHitResult HitResult;
-
-		if (GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
+		for (FInteractableObject Object : Objects)
 		{
-			AActor* OverlappedActor = HitResult.GetActor();
-
-			for (FInteractableObject Object : Objects)
+			if (OverlappedActor->GetClass() == Object.Object && Object.Widget)
 			{
-				if (OverlappedActor->GetClass() == Object.Object && Object.Widget)
+				if (Widget && Widget->IsInViewport())
 				{
-					Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
-					Widget->AddToViewport();
-
-					break;
+					Widget->RemoveFromParent();
 				}
+
+				Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
+				Widget->AddToViewport();
+
+				break;
 			}
 		}
+	}
+}
+
+void APlayerCharacter::onEscape()
+{
+	if (Widget && Widget->IsInViewport())
+	{
+		Widget->RemoveFromParent();
 	}
 }
