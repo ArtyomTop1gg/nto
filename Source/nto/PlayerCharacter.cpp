@@ -19,6 +19,8 @@ void APlayerCharacter::BeginPlay()
 
 	Data = Cast<UData>(GetWorld()->GetGameInstance());
 
+	Data->GlobalVariables.Add(TEXT("Frequency"), TEXT("1660"));
+
 	StartDay();
 }
 
@@ -59,10 +61,10 @@ void APlayerCharacter::StartDay()
 
 	Data->Day++;
 
-	if (Days > PossibleDailyTransmissions.Num())
+	/*if (Days > PossibleDailyTransmissions.Num())
 	{
 		Days = PossibleDailyTransmissions.Num();
-	}
+	}*/
 
 	if (Data->Day == Days)
 	{
@@ -76,14 +78,28 @@ void APlayerCharacter::StartDay()
 
 void APlayerCharacter::onTimer()
 {
+	if (Data->DailyTransmission.Voiceline && Data->DailyTransmission.StartTime == Time)
+	{
+		if (Data->GlobalVariables.Contains(TEXT("Frequency")) && FCString::Atoi(*Data->GlobalVariables[TEXT("Frequency")]) == Data->DailyTransmission.Frequency)
+		{
+			UGameplayStatics::PlaySound2D(this, Data->DailyTransmission.Voiceline, 1, 1);
+
+			Data->CapturedTransmissions.Add(Data->DailyTransmission);
+		}
+
+		if (Data->DailyTransmission.Repeatition > 0)
+		{
+			Data->DailyTransmission.Repeatition--;
+			Data->DailyTransmission.StartTime += Data->DailyTransmission.Duration + Data->DailyTransmission.RepeatitionInterval;
+		}
+	}
+
 	Time++;
 
 	if (Time == WorkTime)
 	{
 		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
 	}
-
-	UE_LOG(LogTemp, Warning, TEXT("%d"), Time);
 }
 
 void APlayerCharacter::onClick()

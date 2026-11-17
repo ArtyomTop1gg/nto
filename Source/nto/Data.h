@@ -25,7 +25,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FText Subtitles;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSubclassOf<USoundBase> Voiceline;
+	USoundBase* Voiceline;
 };
 
 UCLASS()
@@ -44,4 +44,7 @@ public:
 	FTransmission DailyTransmission;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FTransmission> RandomEvents;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<FTransmission> CapturedTransmissions;
 };
