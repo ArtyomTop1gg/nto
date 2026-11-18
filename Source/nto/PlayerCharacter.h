@@ -4,6 +4,7 @@
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/AudioComponent.h"
 #include "Data.h"
 #include "Kismet/GameplayStatics.h"
 #include "PlayerCharacter.generated.h"
@@ -73,6 +74,8 @@ protected:
 	APlayerController* PlayerController;
 
 	void StartDay();
+
+	void ProcessTransmission(FTransmission& Transmission);
 
 	void onTimer();
 

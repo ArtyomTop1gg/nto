@@ -17,7 +17,7 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin ScriptStruct FInteractableObject ***********************************************
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_14_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_15_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FInteractableObject_Statics; \
 	NTO_API static class UScriptStruct* StaticStruct();
 
@@ -28,7 +28,7 @@ struct FInteractableObject;
 // ********** Begin Class APlayerCharacter *********************************************************
 NTO_API UClass* Z_Construct_UClass_APlayerCharacter_NoRegister();
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_25_INCLASS_NO_PURE_DECLS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_26_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesAPlayerCharacter(); \
 	friend struct Z_Construct_UClass_APlayerCharacter_Statics; \
@@ -39,7 +39,7 @@ public: \
 	DECLARE_SERIALIZER(APlayerCharacter)
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_25_ENHANCED_CONSTRUCTORS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_26_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	APlayerCharacter(APlayerCharacter&&) = delete; \
 	APlayerCharacter(const APlayerCharacter&) = delete; \
@@ -49,12 +49,12 @@ public: \
 	NO_API virtual ~APlayerCharacter();
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_22_PROLOG
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_25_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_23_PROLOG
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_26_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_25_INCLASS_NO_PURE_DECLS \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_25_ENHANCED_CONSTRUCTORS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_26_INCLASS_NO_PURE_DECLS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_26_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

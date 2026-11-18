@@ -14,8 +14,11 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int StartTime;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int Duration;
+	float RelativeStartTime;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float RelativeEndTime = 1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int Repeatition;
