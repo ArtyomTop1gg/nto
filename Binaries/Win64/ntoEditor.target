@@ -3310,6 +3310,18 @@
 			"Type": "RequiredResource"
 		},
 		{
+			"Path": "$(EngineDir)/Plugins/Marketplace/RuntimeC39d98f11b768V3/Binaries/Win64/UnrealEditor-RuntimeClipboard.dll",
+			"Type": "DynamicLibrary"
+		},
+		{
+			"Path": "$(EngineDir)/Plugins/Marketplace/RuntimeC39d98f11b768V3/Binaries/Win64/UnrealEditor-RuntimeClipboard.pdb",
+			"Type": "SymbolFile"
+		},
+		{
+			"Path": "$(EngineDir)/Plugins/Marketplace/RuntimeC39d98f11b768V3/Binaries/Win64/UnrealEditor.modules",
+			"Type": "RequiredResource"
+		},
+		{
 			"Path": "$(EngineDir)/Plugins/MassInsights/Binaries/Win64/UnrealEditor-MassInsightsAnalysis.dll",
 			"Type": "DynamicLibrary"
 		},
@@ -28424,6 +28436,10 @@
 			"Type": "UFS"
 		},
 		{
+			"Path": "$(EngineDir)/Plugins/Marketplace/RuntimeC39d98f11b768V3/RuntimeClipboard.uplugin",
+			"Type": "UFS"
+		},
+		{
 			"Path": "$(EngineDir)/Plugins/MassInsights/MassInsights.uplugin",
 			"Type": "UFS"
 		},
@@ -28900,6 +28916,7 @@
 		"RiderSourceCodeAccess",
 		"RigLogic",
 		"RigVM",
+		"RuntimeClipboard",
 		"RuntimeTelemetry",
 		"SequenceNavigator",
 		"SequencerAnimTools",

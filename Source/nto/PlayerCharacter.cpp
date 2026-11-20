@@ -19,7 +19,7 @@ void APlayerCharacter::BeginPlay()
 
 	Data = Cast<UData>(GetWorld()->GetGameInstance());
 
-	Data->GlobalVariables.Add(TEXT("Frequency"), TEXT("1660"));
+	Data->GlobalVariables.Add(TEXT("Frequency"), TEXT("1650"));
 	Data->GlobalVariables.Add(TEXT("Volume"), TEXT("0.5"));
 
 	StartDay();
@@ -113,6 +113,7 @@ void APlayerCharacter::onTimer()
 	{
 		ProcessTransmission(RandomEvent);
 	}
+
 	if (Time == WorkTime)
 	{
 		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
