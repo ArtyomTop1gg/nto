@@ -2,11 +2,14 @@
 
 APlayerCharacter::APlayerCharacter()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(RootComponent);
 	Camera->bUsePawnControlRotation = false;
+
+	Spline = CreateDefaultSubobject<USplineComponent>(TEXT("Direction Spline"));
+	Spline->SetupAttachment(RootComponent);
 }
 
 void APlayerCharacter::BeginPlay()
@@ -22,6 +25,9 @@ void APlayerCharacter::BeginPlay()
 	Data->GlobalVariables.Add(TEXT("Frequency"), TEXT("1650"));
 	Data->GlobalVariables.Add(TEXT("Volume"), TEXT("0.5"));
 
+	CameraStart = Camera->GetComponentLocation();
+	Spline->SetLocationAtSplinePoint(0, CameraStart, ESplineCoordinateSpace::World);
+
 	StartDay();
 }
 
@@ -29,6 +35,10 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	if (Timeline.IsPlaying())
+	{
+		Timeline.TickTimeline(DeltaTime);
+	}
 }
 
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -122,6 +132,18 @@ void APlayerCharacter::onTimer()
 	Time++;
 }
 
+void APlayerCharacter::ProcessTimeline(float Value)
+{
+	const float length = Spline->GetSplineLength();
+
+	Camera->SetWorldLocation(Spline->GetLocationAtDistanceAlongSpline(Value * length, ESplineCoordinateSpace::World));
+}
+
+void APlayerCharacter::onEndTimeline()
+{
+	
+}
+
 void APlayerCharacter::onClick()
 {
 	FVector WorldLocation, WorldDirection;
@@ -135,17 +157,36 @@ void APlayerCharacter::onClick()
 
 		for (FInteractableObject Object : Objects)
 		{
-			if (OverlappedActor->GetClass() == Object.Object && Object.Widget && (!Widget || !Widget->IsInViewport() || Object.Widget != Widget->GetClass()))
+			if (Object.Object && OverlappedActor->GetClass() == Object.Object)
 			{
 				if (Widget && Widget->IsInViewport())
 				{
 					Widget->RemoveFromParent();
 				}
 
-				Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
-				Widget->AddToViewport();
+				if (Object.isWidget && Object.Widget && (!Widget || !Widget->IsInViewport() || Object.Widget != Widget->GetClass()))
+				{
+					Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
+					Widget->AddToViewport();
 
-				break;
+					break;
+				}
+
+				if (Object.canZoom && Camera->GetComponentLocation() == CameraStart)
+				{
+					Spline->SetLocationAtSplinePoint(1, Object.ZoomPoint, ESplineCoordinateSpace::World, false);
+
+					FOnTimelineFloat ProgressFunction;
+					ProgressFunction.BindUFunction(this, FName("ProcessTimeline"));
+
+					Timeline.AddInterpFloat(Curve, ProgressFunction);
+
+					Timeline.SetTimelineLengthMode(TL_LastKeyFrame);
+					Timeline.PlayFromStart();
+
+					NewObjectWidget = CreateWidget<UUserWidget>(PlayerController, ObjectWidget);
+					NewObjectWidget->AddToViewport();
+				}
 			}
 		}
 	}
@@ -157,4 +198,11 @@ void APlayerCharacter::onEscape()
 	{
 		Widget->RemoveFromParent();
 	}
+
+	if (NewObjectWidget && NewObjectWidget->IsInViewport())
+	{
+		NewObjectWidget->RemoveFromParent();
+	}
+
+	Timeline.Reverse();
 }
