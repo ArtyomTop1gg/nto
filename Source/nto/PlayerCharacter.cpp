@@ -28,12 +28,19 @@ void APlayerCharacter::BeginPlay()
 	CameraStart = Camera->GetComponentLocation();
 	Spline->SetLocationAtSplinePoint(0, CameraStart, ESplineCoordinateSpace::World);
 
+	//delete this when shipping
 	StartDay();
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (Voiceline && Voiceline->IsPlaying() && Data->GlobalVariables.Find(TEXT("Frequency")) != nullptr && Data->GlobalVariables[TEXT("Frequency")] != TransmissionFrequency)
+	{
+		Voiceline->Stop();
+		Voiceline->DestroyComponent();
+	}
 
 	if (Timeline.IsPlaying())
 	{
@@ -51,81 +58,69 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 void APlayerCharacter::StartDay()
 {
-	if (PossibleDailyTransmissions.Num() > 0)
-	{
-		Data->DailyTransmission = PossibleDailyTransmissions[Data->Day];
-	}
+	Data->GlobalVariables.Add(TEXT("isPlaying"), TEXT("true"));
 
-	if (PossibleRandomEvents.Num() > 0)
+	Time = 0;
+
+	Data->CapturedTransmissions.Empty();
+	Data->Transmissions.Empty();
+
+	int i = 0;
+
+	for (FTransmission Transmission : Transmissions)
 	{
-		if (isRandomEventsQuantityRandom)
+		if ((Transmission.PreviousTransmission == Data->PreviousTransmission || Transmission.PreviousTransmission == -1) && Data->Day == Transmission.Day)
 		{
-			RandomEventsQuantity = FMath::RandRange(RandomEventsQuantityMin, RandomEventsQuantityMax);
+			Data->Transmissions.Add(Transmission);
 		}
 
-		for (int i = 0; i < RandomEventsQuantity; i++)
-		{
-			Data->RandomEvents.Add(PossibleRandomEvents[RandomEventsIndex]);
-			RandomEventsIndex++;
-		}
+		i++;
 	}
 
-	if (Days > PossibleDailyTransmissions.Num())
-	{
-		Days = PossibleDailyTransmissions.Num();
-	}
-
-	if (Data->Day == Days)
-	{
-
-	}
-	else
-	{
-		GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &APlayerCharacter::onTimer, 1, true);
-	}
+	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &APlayerCharacter::onTimer, 1, true);
 
 	Data->Day++;
 }
 
-void APlayerCharacter::ProcessTransmission(FTransmission& Transmission)
-{
-	float Duration = Transmission.Voiceline->Duration * (2 - Transmission.RelativeStartTime - Transmission.RelativeEndTime);
-
-	if (Transmission.Voiceline && Transmission.StartTime <= Time && Transmission.StartTime + Duration >= Time)
-	{
-		if (FCString::Atoi(*Data->GlobalVariables[TEXT("Frequency")]) == Transmission.Frequency)
-		{
-			FTransmission CapturedTransmission = Transmission;
-			CapturedTransmission.RelativeStartTime += (Time - CapturedTransmission.StartTime) / Transmission.Voiceline->Duration;
-			CapturedTransmission.StartTime = Time;
-
-			UAudioComponent* Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, FCString::Atof(*Data->GlobalVariables[TEXT("Volume")]), 1, CapturedTransmission.RelativeStartTime);
-
-			if (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != CapturedTransmission.Voiceline || Data->CapturedTransmissions.Last().Repeatition != CapturedTransmission.Repeatition)
-			{
-				Data->CapturedTransmissions.Add(CapturedTransmission);
-			}
-		}
-
-		if (Transmission.Repeatition > 0)
-		{
-			Transmission.Repeatition--;
-			Transmission.StartTime += int(Duration) + 1 + Transmission.RepeatitionInterval;
-		}
-	}
-}
-
 void APlayerCharacter::onTimer()
 {
-	ProcessTransmission(Data->DailyTransmission);
-
-	for (FTransmission RandomEvent : Data->RandomEvents)
+	for (FTransmission &Transmission : Data->Transmissions)
 	{
-		ProcessTransmission(RandomEvent);
+		if (Transmission.Voiceline && Transmission.StartTime <= Time && Transmission.StartTime + Transmission.Voiceline->Duration >= Time)
+		{
+			if (Data->GlobalVariables[TEXT("Frequency")] == Transmission.Frequency && (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != Transmission.Voiceline || Data->CapturedTransmissions.Last().StartTime != Transmission.StartTime))
+			{
+				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, FCString::Atof(*Data->GlobalVariables[TEXT("Volume")]), 1);
+				TransmissionFrequency = Data->GlobalVariables[TEXT("Frequency")];
+
+				Data->CapturedTransmissions.Add(Transmission);
+			}
+
+			if (Transmission.isRepeating)
+			{
+				Transmission.StartTime += int(Transmission.Voiceline->Duration) + 1 + Transmission.RepeatitionInterval;
+			}
+		}
 	}
 
 	if (Time == WorkTime)
 	{
+		if (Data->Day == Days)
+		{
+			Data->Day = 0;
+			Data->PreviousTransmission = -1;
+
+			CreateWidget<UUserWidget>(PlayerController, GameEndWidget)->AddToViewport();
+		}
+		else
+		{
+			CreateWidget<UUserWidget>(PlayerController, NewDayWidget)->AddToViewport();
+		}
+
+		onEscape();
+
+		Data->GlobalVariables.Add(TEXT("isPlaying"), TEXT("false"));
+
 		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
 	}
 
@@ -139,11 +134,6 @@ void APlayerCharacter::ProcessTimeline(float Value)
 	Camera->SetWorldLocation(Spline->GetLocationAtDistanceAlongSpline(Value * length, ESplineCoordinateSpace::World));
 }
 
-void APlayerCharacter::onEndTimeline()
-{
-	
-}
-
 void APlayerCharacter::onClick()
 {
 	FVector WorldLocation, WorldDirection;
@@ -151,7 +141,7 @@ void APlayerCharacter::onClick()
 
 	FHitResult HitResult;
 
-	if (GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
+	if (Data->GlobalVariables[TEXT("isPlaying")] == TEXT("true") && GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
 	{
 		AActor* OverlappedActor = HitResult.GetActor();
 

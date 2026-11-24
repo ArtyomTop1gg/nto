@@ -28,7 +28,7 @@ struct FTransmission;
 // ********** Begin Class UData ********************************************************************
 NTO_API UClass* Z_Construct_UClass_UData_NoRegister();
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_37_INCLASS_NO_PURE_DECLS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_38_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUData(); \
 	friend struct Z_Construct_UClass_UData_Statics; \
@@ -39,7 +39,7 @@ public: \
 	DECLARE_SERIALIZER(UData)
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_37_ENHANCED_CONSTRUCTORS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_38_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UData(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -51,12 +51,12 @@ public: \
 	NO_API virtual ~UData();
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_34_PROLOG
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_37_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_35_PROLOG
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_38_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_37_INCLASS_NO_PURE_DECLS \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_37_ENHANCED_CONSTRUCTORS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_38_INCLASS_NO_PURE_DECLS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h_38_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

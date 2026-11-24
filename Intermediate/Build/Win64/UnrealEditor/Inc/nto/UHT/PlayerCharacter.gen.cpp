@@ -126,35 +126,6 @@ UScriptStruct* Z_Construct_UScriptStruct_FInteractableObject()
 }
 // ********** End ScriptStruct FInteractableObject *************************************************
 
-// ********** Begin Class APlayerCharacter Function onEndTimeline **********************************
-struct Z_Construct_UFunction_APlayerCharacter_onEndTimeline_Statics
-{
-#if WITH_METADATA
-	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-#endif // WITH_METADATA
-	static const UECodeGen_Private::FFunctionParams FuncParams;
-};
-const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_onEndTimeline_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "onEndTimeline", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x00080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_onEndTimeline_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_onEndTimeline_Statics::Function_MetaDataParams)},  };
-UFunction* Z_Construct_UFunction_APlayerCharacter_onEndTimeline()
-{
-	static UFunction* ReturnFunction = nullptr;
-	if (!ReturnFunction)
-	{
-		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_onEndTimeline_Statics::FuncParams);
-	}
-	return ReturnFunction;
-}
-DEFINE_FUNCTION(APlayerCharacter::execonEndTimeline)
-{
-	P_FINISH;
-	P_NATIVE_BEGIN;
-	P_THIS->onEndTimeline();
-	P_NATIVE_END;
-}
-// ********** End Class APlayerCharacter Function onEndTimeline ************************************
-
 // ********** Begin Class APlayerCharacter Function onEscape ***************************************
 struct Z_Construct_UFunction_APlayerCharacter_onEscape_Statics
 {
@@ -226,14 +197,43 @@ DEFINE_FUNCTION(APlayerCharacter::execProcessTimeline)
 }
 // ********** End Class APlayerCharacter Function ProcessTimeline **********************************
 
+// ********** Begin Class APlayerCharacter Function StartDay ***************************************
+struct Z_Construct_UFunction_APlayerCharacter_StartDay_Statics
+{
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "ModuleRelativePath", "PlayerCharacter.h" },
+	};
+#endif // WITH_METADATA
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_APlayerCharacter_StartDay_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_APlayerCharacter, nullptr, "StartDay", nullptr, 0, 0, RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04080401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_APlayerCharacter_StartDay_Statics::Function_MetaDataParams), Z_Construct_UFunction_APlayerCharacter_StartDay_Statics::Function_MetaDataParams)},  };
+UFunction* Z_Construct_UFunction_APlayerCharacter_StartDay()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_APlayerCharacter_StartDay_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(APlayerCharacter::execStartDay)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->StartDay();
+	P_NATIVE_END;
+}
+// ********** End Class APlayerCharacter Function StartDay *****************************************
+
 // ********** Begin Class APlayerCharacter *********************************************************
 void APlayerCharacter::StaticRegisterNativesAPlayerCharacter()
 {
 	UClass* Class = APlayerCharacter::StaticClass();
 	static const FNameNativePtrPair Funcs[] = {
-		{ "onEndTimeline", &APlayerCharacter::execonEndTimeline },
 		{ "onEscape", &APlayerCharacter::execonEscape },
 		{ "ProcessTimeline", &APlayerCharacter::execProcessTimeline },
+		{ "StartDay", &APlayerCharacter::execStartDay },
 	};
 	FNativeFunctionRegistrar::RegisterFunctions(Class, Funcs, UE_ARRAY_COUNT(Funcs));
 }
@@ -288,6 +288,14 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "PlayerCharacter.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NewDayWidget_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "PlayerCharacter.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GameEndWidget_MetaData[] = {
+		{ "Category", "PlayerCharacter" },
+		{ "ModuleRelativePath", "PlayerCharacter.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ObjectWidget_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "PlayerCharacter.h" },
@@ -296,27 +304,7 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "PlayerCharacter.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PossibleDailyTransmissions_MetaData[] = {
-		{ "Category", "PlayerCharacter" },
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_PossibleRandomEvents_MetaData[] = {
-		{ "Category", "PlayerCharacter" },
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RandomEventsQuantity_MetaData[] = {
-		{ "Category", "PlayerCharacter" },
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_isRandomEventsQuantityRandom_MetaData[] = {
-		{ "Category", "PlayerCharacter" },
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RandomEventsQuantityMin_MetaData[] = {
-		{ "Category", "PlayerCharacter" },
-		{ "ModuleRelativePath", "PlayerCharacter.h" },
-	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RandomEventsQuantityMax_MetaData[] = {
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Transmissions_MetaData[] = {
 		{ "Category", "PlayerCharacter" },
 		{ "ModuleRelativePath", "PlayerCharacter.h" },
 	};
@@ -332,26 +320,21 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Camera;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Spline;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_Curve;
+	static const UECodeGen_Private::FClassPropertyParams NewProp_NewDayWidget;
+	static const UECodeGen_Private::FClassPropertyParams NewProp_GameEndWidget;
 	static const UECodeGen_Private::FClassPropertyParams NewProp_ObjectWidget;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_Objects_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_Objects;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_PossibleDailyTransmissions_Inner;
-	static const UECodeGen_Private::FArrayPropertyParams NewProp_PossibleDailyTransmissions;
-	static const UECodeGen_Private::FStructPropertyParams NewProp_PossibleRandomEvents_Inner;
-	static const UECodeGen_Private::FArrayPropertyParams NewProp_PossibleRandomEvents;
-	static const UECodeGen_Private::FIntPropertyParams NewProp_RandomEventsQuantity;
-	static void NewProp_isRandomEventsQuantityRandom_SetBit(void* Obj);
-	static const UECodeGen_Private::FBoolPropertyParams NewProp_isRandomEventsQuantityRandom;
-	static const UECodeGen_Private::FIntPropertyParams NewProp_RandomEventsQuantityMin;
-	static const UECodeGen_Private::FIntPropertyParams NewProp_RandomEventsQuantityMax;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_Transmissions_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_Transmissions;
 	static const UECodeGen_Private::FIntPropertyParams NewProp_WorkTime;
 	static const UECodeGen_Private::FIntPropertyParams NewProp_Days;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
-		{ &Z_Construct_UFunction_APlayerCharacter_onEndTimeline, "onEndTimeline" }, // 2414553856
 		{ &Z_Construct_UFunction_APlayerCharacter_onEscape, "onEscape" }, // 3147281365
 		{ &Z_Construct_UFunction_APlayerCharacter_ProcessTimeline, "ProcessTimeline" }, // 1597422331
+		{ &Z_Construct_UFunction_APlayerCharacter_StartDay, "StartDay" }, // 3029633443
 	};
 	static_assert(UE_ARRAY_COUNT(FuncInfo) < 2048);
 	static constexpr FCppClassTypeInfoStatic StaticCppClassTypeInfo = {
@@ -362,38 +345,26 @@ struct Z_Construct_UClass_APlayerCharacter_Statics
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Camera = { "Camera", nullptr, (EPropertyFlags)0x0020080000080009, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Camera), Z_Construct_UClass_UCameraComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Camera_MetaData), NewProp_Camera_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Spline = { "Spline", nullptr, (EPropertyFlags)0x0020080000080009, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Spline), Z_Construct_UClass_USplineComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Spline_MetaData), NewProp_Spline_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Curve = { "Curve", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Curve), Z_Construct_UClass_UCurveFloat_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Curve_MetaData), NewProp_Curve_MetaData) };
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_NewDayWidget = { "NewDayWidget", nullptr, (EPropertyFlags)0x0024080000000001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, NewDayWidget), Z_Construct_UClass_UClass, Z_Construct_UClass_UUserWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NewDayWidget_MetaData), NewProp_NewDayWidget_MetaData) };
+const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_GameEndWidget = { "GameEndWidget", nullptr, (EPropertyFlags)0x0024080000000001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, GameEndWidget), Z_Construct_UClass_UClass, Z_Construct_UClass_UUserWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GameEndWidget_MetaData), NewProp_GameEndWidget_MetaData) };
 const UECodeGen_Private::FClassPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ObjectWidget = { "ObjectWidget", nullptr, (EPropertyFlags)0x0024080000000001, UECodeGen_Private::EPropertyGenFlags::Class, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, ObjectWidget), Z_Construct_UClass_UClass, Z_Construct_UClass_UUserWidget_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ObjectWidget_MetaData), NewProp_ObjectWidget_MetaData) };
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Objects_Inner = { "Objects", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FInteractableObject, METADATA_PARAMS(0, nullptr) }; // 1944148613
 const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Objects = { "Objects", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Objects), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Objects_MetaData), NewProp_Objects_MetaData) }; // 1944148613
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleDailyTransmissions_Inner = { "PossibleDailyTransmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 801373729
-const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleDailyTransmissions = { "PossibleDailyTransmissions", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, PossibleDailyTransmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PossibleDailyTransmissions_MetaData), NewProp_PossibleDailyTransmissions_MetaData) }; // 801373729
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleRandomEvents_Inner = { "PossibleRandomEvents", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 801373729
-const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleRandomEvents = { "PossibleRandomEvents", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, PossibleRandomEvents), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PossibleRandomEvents_MetaData), NewProp_PossibleRandomEvents_MetaData) }; // 801373729
-const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantity = { "RandomEventsQuantity", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, RandomEventsQuantity), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RandomEventsQuantity_MetaData), NewProp_RandomEventsQuantity_MetaData) };
-void Z_Construct_UClass_APlayerCharacter_Statics::NewProp_isRandomEventsQuantityRandom_SetBit(void* Obj)
-{
-	((APlayerCharacter*)Obj)->isRandomEventsQuantityRandom = 1;
-}
-const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_isRandomEventsQuantityRandom = { "isRandomEventsQuantityRandom", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(APlayerCharacter), &Z_Construct_UClass_APlayerCharacter_Statics::NewProp_isRandomEventsQuantityRandom_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_isRandomEventsQuantityRandom_MetaData), NewProp_isRandomEventsQuantityRandom_MetaData) };
-const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantityMin = { "RandomEventsQuantityMin", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, RandomEventsQuantityMin), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RandomEventsQuantityMin_MetaData), NewProp_RandomEventsQuantityMin_MetaData) };
-const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantityMax = { "RandomEventsQuantityMax", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, RandomEventsQuantityMax), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RandomEventsQuantityMax_MetaData), NewProp_RandomEventsQuantityMax_MetaData) };
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Transmissions_Inner = { "Transmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 1878413228
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Transmissions = { "Transmissions", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Transmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Transmissions_MetaData), NewProp_Transmissions_MetaData) }; // 1878413228
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WorkTime = { "WorkTime", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, WorkTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WorkTime_MetaData), NewProp_WorkTime_MetaData) };
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Days = { "Days", nullptr, (EPropertyFlags)0x0020080000000001, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(APlayerCharacter, Days), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Days_MetaData), NewProp_Days_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_APlayerCharacter_Statics::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Camera,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Spline,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Curve,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_NewDayWidget,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_GameEndWidget,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_ObjectWidget,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Objects_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Objects,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleDailyTransmissions_Inner,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleDailyTransmissions,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleRandomEvents_Inner,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_PossibleRandomEvents,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantity,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_isRandomEventsQuantityRandom,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantityMin,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_RandomEventsQuantityMax,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Transmissions_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Transmissions,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_WorkTime,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_APlayerCharacter_Statics::NewProp_Days,
 };
@@ -437,10 +408,10 @@ struct Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source
 		{ FInteractableObject::StaticStruct, Z_Construct_UScriptStruct_FInteractableObject_Statics::NewStructOps, TEXT("InteractableObject"), &Z_Registration_Info_UScriptStruct_FInteractableObject, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FInteractableObject), 1944148613U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_APlayerCharacter, APlayerCharacter::StaticClass, TEXT("APlayerCharacter"), &Z_Registration_Info_UClass_APlayerCharacter, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(APlayerCharacter), 2677324473U) },
+		{ Z_Construct_UClass_APlayerCharacter, APlayerCharacter::StaticClass, TEXT("APlayerCharacter"), &Z_Registration_Info_UClass_APlayerCharacter, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(APlayerCharacter), 4105982803U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_1616582041(TEXT("/Script/nto"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_3462202167(TEXT("/Script/nto"),
 	Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_Statics::ClassInfo),
 	Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_Statics::ScriptStructInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h__Script_nto_Statics::ScriptStructInfo),
 	nullptr, 0);

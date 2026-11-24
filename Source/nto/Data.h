@@ -10,20 +10,21 @@ struct FTransmission
 	GENERATED_BODY()
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int Frequency;
+	FString Frequency;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int StartTime;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float RelativeStartTime;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float RelativeEndTime = 1;
+	bool isRepeating;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (EditCondition = "isRepeating"))
+	int RepeatitionInterval;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int Repeatition;
+	int Day;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int RepeatitionInterval;
+	int PreviousTransmission = -1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FText Subtitles;
@@ -44,9 +45,9 @@ public:
 	int Day;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FTransmission DailyTransmission;
+	TArray<FTransmission> Transmissions;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TArray<FTransmission> RandomEvents;
+	int PreviousTransmission = -1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FTransmission> CapturedTransmissions;

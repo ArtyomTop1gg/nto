@@ -28,8 +28,8 @@ struct FInteractableObject;
 // ********** Begin Class APlayerCharacter *********************************************************
 #define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execonEscape); \
-	DECLARE_FUNCTION(execonEndTimeline); \
-	DECLARE_FUNCTION(execProcessTimeline);
+	DECLARE_FUNCTION(execProcessTimeline); \
+	DECLARE_FUNCTION(execStartDay);
 
 
 NTO_API UClass* Z_Construct_UClass_APlayerCharacter_NoRegister();

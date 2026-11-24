@@ -61,26 +61,18 @@ protected:
 	FVector CameraStart;
 
 	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> NewDayWidget;
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> GameEndWidget;
+
+	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> ObjectWidget;
 
 	UPROPERTY(EditAnywhere)
 	TArray<FInteractableObject> Objects;
 
 	UPROPERTY(EditAnywhere)
-	TArray<FTransmission> PossibleDailyTransmissions;
-	UPROPERTY(EditAnywhere)
-	TArray<FTransmission> PossibleRandomEvents;
-
-	UPROPERTY(EditAnywhere)
-	int RandomEventsQuantity = 1;
-	int RandomEventsIndex;
-
-	UPROPERTY(EditAnywhere)
-	bool isRandomEventsQuantityRandom = false;
-	UPROPERTY(EditAnywhere)
-	int RandomEventsQuantityMin = 1;
-	UPROPERTY(EditAnywhere)
-	int RandomEventsQuantityMax = 2;
+	TArray<FTransmission> Transmissions;
 
 	UPROPERTY(EditAnywhere)
 	int WorkTime = 120;
@@ -90,20 +82,20 @@ protected:
 	UUserWidget* Widget;
 	UUserWidget* NewObjectWidget;
 
+	UAudioComponent* Voiceline;
+	FString TransmissionFrequency;
+
 	UData* Data;
 
 	APlayerController* PlayerController;
 
+	UFUNCTION(BlueprintCallable)
 	void StartDay();
-
-	void ProcessTransmission(FTransmission& Transmission);
 
 	void onTimer();
 
 	UFUNCTION()
 	void ProcessTimeline(float Value);
-	UFUNCTION()
-	void onEndTimeline();
 
 	void onClick();
 	UFUNCTION(BlueprintCallable)
