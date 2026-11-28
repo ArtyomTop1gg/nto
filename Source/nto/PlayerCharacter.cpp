@@ -18,15 +18,43 @@ void APlayerCharacter::BeginPlay()
 	
 	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 
+	if (!PlayerController)
+	{
+		UE_LOG(LogTemp, Error, TEXT("PlayerController not found"));
+		return;
+	}
+
 	PlayerController->bShowMouseCursor = true;
 
 	Data = Cast<UData>(GetWorld()->GetGameInstance());
 
-	Data->GlobalVariables.Add(TEXT("Frequency"), TEXT("1650"));
-	Data->GlobalVariables.Add(TEXT("Volume"), TEXT("0.5"));
+	if (!Data)
+	{
+		UE_LOG(LogTemp, Error, TEXT("GameInstance not found"));
+		return;
+	}
+
+	Data->Frequency = 1650;
+	Data->Volume = 100;
 
 	CameraStart = Camera->GetComponentLocation();
 	Spline->SetLocationAtSplinePoint(0, CameraStart, ESplineCoordinateSpace::World);
+
+	if (!Config)
+	{
+		UE_LOG(LogTemp, Error, TEXT("GameConfig DataAsset not found"));
+		return;
+	}
+
+	if (Config->Days < 0)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Incorrect Days value. Value will be counted as positive"));
+	}
+
+	if (Config->WorkTime < 0)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Incorrect WorkTime value. Value will be counted as positive"));
+	}
 
 	//delete this when shipping
 	StartDay();
@@ -38,6 +66,11 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	if (isDrag)
 	{
+		if (!CurrentActor || !CurrentComponent)
+		{
+			isDrag = false;
+		}
+
 		if (CurrentInteraction.Type == 0)
 		{
 			ExecuteFunction();
@@ -58,7 +91,12 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 			FVector NewLocation = FMath::ClosestPointOnLine(CurrentInteraction.Start, CurrentInteraction.End, WorldLocation + WorldDirection * CurrentDistance - WorldCoordinates);
 
-			CurrentValue = FVector::Dist(CurrentInteraction.Start, NewLocation) / FVector::Dist(CurrentInteraction.Start, CurrentInteraction.End);
+			float Length = FVector::Dist(CurrentInteraction.Start, CurrentInteraction.End);
+
+			if (Length > KINDA_SMALL_NUMBER)
+			{
+				CurrentValue = FVector::Dist(CurrentInteraction.Start, NewLocation) / Length;
+			}
 
 			if (CurrentInteraction.Step != 0)
 			{
@@ -93,7 +131,12 @@ void APlayerCharacter::Tick(float DeltaTime)
 			FVector B = WorldLocation + WorldDirection * CurrentDistance - WorldCoordinates - CurrentInteraction.Center;
 			B = B - FVector::DotProduct(B, Axis) * Axis;
 
-			CurrentValue = acos(FVector::DotProduct(A,B)/(A.Length() * B.Length()));
+			float M = A.Length() * B.Length();
+
+			if (M > KINDA_SMALL_NUMBER)
+			{
+				CurrentValue = acos(FMath::Clamp(FVector::DotProduct(A, B) / M, -1, 1));
+			}
 
 			float Side = FVector::DotProduct(FVector::CrossProduct(A, B), Axis);
 
@@ -112,7 +155,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 				}
 			}
 
-			CurrentComponent->AddRelativeRotation(FQuat((CurrentInteraction.RotationAxis - CurrentInteraction.Center), CurrentValue - PreviousValue));
+			CurrentComponent->AddRelativeRotation(FQuat(Axis.GetSafeNormal(), CurrentValue - PreviousValue));
 
 			PreviousValue = CurrentValue;
 
@@ -123,11 +166,15 @@ void APlayerCharacter::Tick(float DeltaTime)
 				ExecuteFunction();
 			}
 		}
+		else
+		{
+			isDrag = false;
+		}
 	}
 
 	if (Voiceline.IsValid() && Voiceline->IsPlaying())
 	{
-		if (Data->GlobalVariables[TEXT("Frequency")] != TransmissionFrequency)
+		if (Data->Frequency != TransmissionFrequency)
 		{
 			Voiceline->Stop();
 			Voiceline->DestroyComponent();
@@ -152,7 +199,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 void APlayerCharacter::StartDay()
 {
-	Data->GlobalVariables.Add(TEXT("isPlaying"), TEXT("true"));
+	Data->isPlaying = true;
 
 	Time = 0;
 
@@ -161,7 +208,7 @@ void APlayerCharacter::StartDay()
 
 	int i = 0;
 
-	for (FTransmission Transmission : Transmissions)
+	for (FTransmission Transmission : Config->Transmissions)
 	{
 		if ((Transmission.PreviousTransmission == Data->PreviousTransmission || Transmission.PreviousTransmission == -1) && Data->Day == Transmission.Day)
 		{
@@ -182,11 +229,11 @@ void APlayerCharacter::onTimer()
 	{
 		if (Transmission.Voiceline && Transmission.StartTime <= Time && Transmission.StartTime + Transmission.Voiceline->Duration >= Time)
 		{
-			if (Data->GlobalVariables[TEXT("Frequency")] == Transmission.Frequency && (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != Transmission.Voiceline || Data->CapturedTransmissions.Last().StartTime != Transmission.StartTime))
+			if (Data->Frequency == Transmission.Frequency && (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != Transmission.Voiceline || Data->CapturedTransmissions.Last().StartTime != Transmission.StartTime))
 			{
-				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, FCString::Atof(*Data->GlobalVariables[TEXT("Volume")]));
+				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, Data->Volume / 100);
 
-				TransmissionFrequency = Data->GlobalVariables[TEXT("Frequency")];
+				TransmissionFrequency = Data->Frequency;
 
 				Data->CapturedTransmissions.Add(Transmission);
 			}
@@ -198,9 +245,9 @@ void APlayerCharacter::onTimer()
 		}
 	}
 
-	if (Time == WorkTime)
+	if (Time == abs(Config->WorkTime))
 	{
-		if (Data->Day == Days)
+		if (Data->Day == abs(Config->Days))
 		{
 			Data->Day = 0;
 			Data->PreviousTransmission = -1;
@@ -214,7 +261,7 @@ void APlayerCharacter::onTimer()
 
 		onEscape();
 
-		Data->GlobalVariables.Add(TEXT("isPlaying"), TEXT("false"));
+		Data->isPlaying = false;
 
 		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
 	}
@@ -237,7 +284,14 @@ void APlayerCharacter::ExecuteFunction()
 
 		if (InteractableFunction)
 		{
-			CurrentActor->ProcessEvent(InteractableFunction, &CurrentValue);
+			if (InteractableFunction->NumParms == 0)
+			{
+				CurrentActor->ProcessEvent(InteractableFunction, nullptr);
+			}
+			else if (InteractableFunction->NumParms == 1)
+			{
+				CurrentActor->ProcessEvent(InteractableFunction, &CurrentValue);
+			}
 		}
 	}
 }
@@ -249,12 +303,12 @@ void APlayerCharacter::onClick()
 
 	FHitResult HitResult;
 
-	if (Data->GlobalVariables[TEXT("isPlaying")] == TEXT("true") && GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
+	if (Data->isPlaying == true && GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
 	{
 		AActor* OverlappedActor = HitResult.GetActor();
 		UPrimitiveComponent* OverlappedComponent = HitResult.GetComponent();
 
-		for (FInteractableObject Object : Objects)
+		for (const FInteractableObject& Object : Config->Objects)
 		{
 			if (Object.Object && OverlappedActor->GetClass() == Object.Object)
 			{
@@ -287,7 +341,7 @@ void APlayerCharacter::onClick()
 
 				if (Camera->GetComponentLocation() != CameraStart)
 				{
-					for (FInteractableComponent Component : Object.Components)
+					for (const FInteractableComponent& Component : Object.Components)
 					{
 						if (OverlappedComponent->GetName() == Component.ComponentName)
 						{

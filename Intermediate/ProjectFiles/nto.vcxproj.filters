@@ -38,6 +38,12 @@
     <ClInclude Include="..\..\Source\nto\Data.h">
       <Filter>Source\nto</Filter>
     </ClInclude>
+    <ClCompile Include="..\..\Source\nto\GameConfig.cpp">
+      <Filter>Source\nto</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\nto\GameConfig.h">
+      <Filter>Source\nto</Filter>
+    </ClInclude>
     <None Include="..\..\Source\nto\nto.Build.cs">
       <Filter>Source\nto</Filter>
     </None>

@@ -10303,6 +10303,15 @@
     <None Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\LightWeightInstancesEditor\Resources\Icon128.png">
       <Filter>Plugins\LightWeightInstancesEditor\Resources</Filter>
     </None>
+    <Filter Include="Plugins\Marketplace">
+      <UniqueIdentifier>{1E520605-3A0C-397B-A124-81C6D67B82FE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\Marketplace\RuntimeC39d98f11b768V3">
+      <UniqueIdentifier>{C12C75FB-EE5A-3F65-A94E-DD7EC2FBAFCF}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\Marketplace\RuntimeC39d98f11b768V3\RuntimeClipboard.uplugin">
+      <Filter>Plugins\Marketplace\RuntimeC39d98f11b768V3</Filter>
+    </None>
     <Filter Include="Plugins\MassInsights">
       <UniqueIdentifier>{076B1EE7-9E2D-3472-A054-FAA851E6F42D}</UniqueIdentifier>
     </Filter>
@@ -191802,6 +191811,30 @@
     </Filter>
     <ClInclude Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\LightWeightInstancesEditor\Source\LightWeightInstancesEditor\Public\LightWeightInstancesEditor.h">
       <Filter>Plugins\LightWeightInstancesEditor\Source\LightWeightInstancesEditor\Public</Filter>
+    </ClInclude>
+    <Filter Include="Plugins\Marketplace\RuntimeC39d98f11b768V3\Source">
+      <UniqueIdentifier>{00A69F3D-4F9D-35EF-AAE6-CC81E7ADC4FE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard">
+      <UniqueIdentifier>{162946D5-0DF6-33FB-AEF8-04BCA860F638}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\RuntimeClipboard.Build.cs">
+      <Filter>Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard</Filter>
+    </None>
+    <Filter Include="Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Private">
+      <UniqueIdentifier>{B8B65E0C-AEFC-3DC1-AFED-D352AAD6A2BB}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Private\RuntimeClipboard.cpp">
+      <Filter>Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Private</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Private\RuntimeClipboardBPLibrary.cpp">
+      <Filter>Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Private</Filter>
+    </ClCompile>
+    <Filter Include="Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Public">
+      <UniqueIdentifier>{A23C87C2-1756-310B-8C81-C664D94F2027}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="..\..\..\..\..\..\..\Program Files\Epic Games\UE_5.6\Engine\Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Public\RuntimeClipboardBPLibrary.h">
+      <Filter>Plugins\Marketplace\RuntimeC39d98f11b768V3\Source\RuntimeClipboard\Public</Filter>
     </ClInclude>
     <Filter Include="Plugins\MassInsights\Source">
       <UniqueIdentifier>{B6413369-EC11-3F64-810E-3969429E1B97}</UniqueIdentifier>

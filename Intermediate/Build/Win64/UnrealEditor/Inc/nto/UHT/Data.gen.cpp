@@ -71,7 +71,7 @@ struct Z_Construct_UScriptStruct_FTransmission_Statics
 		{ "ModuleRelativePath", "Data.h" },
 	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FStrPropertyParams NewProp_Frequency;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_Frequency;
 	static const UECodeGen_Private::FIntPropertyParams NewProp_StartTime;
 	static void NewProp_isRepeating_SetBit(void* Obj);
 	static const UECodeGen_Private::FBoolPropertyParams NewProp_isRepeating;
@@ -87,7 +87,7 @@ struct Z_Construct_UScriptStruct_FTransmission_Statics
 	}
 	static const UECodeGen_Private::FStructParams StructParams;
 };
-const UECodeGen_Private::FStrPropertyParams Z_Construct_UScriptStruct_FTransmission_Statics::NewProp_Frequency = { "Frequency", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FTransmission, Frequency), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Frequency_MetaData), NewProp_Frequency_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UScriptStruct_FTransmission_Statics::NewProp_Frequency = { "Frequency", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FTransmission, Frequency), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Frequency_MetaData), NewProp_Frequency_MetaData) };
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UScriptStruct_FTransmission_Statics::NewProp_StartTime = { "StartTime", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(FTransmission, StartTime), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_StartTime_MetaData), NewProp_StartTime_MetaData) };
 void Z_Construct_UScriptStruct_FTransmission_Statics::NewProp_isRepeating_SetBit(void* Obj)
 {
@@ -173,7 +173,31 @@ struct Z_Construct_UClass_UData_Statics
 		{ "IncludePath", "Data.h" },
 		{ "ModuleRelativePath", "Data.h" },
 	};
-	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GlobalVariables_MetaData[] = {
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Frequency_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Volume_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Amplitude_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Phase_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SubspaceTransmission_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CurrentPageIndex_MetaData[] = {
+		{ "Category", "Data" },
+		{ "ModuleRelativePath", "Data.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_isPlaying_MetaData[] = {
 		{ "Category", "Data" },
 		{ "ModuleRelativePath", "Data.h" },
 	};
@@ -194,9 +218,14 @@ struct Z_Construct_UClass_UData_Statics
 		{ "ModuleRelativePath", "Data.h" },
 	};
 #endif // WITH_METADATA
-	static const UECodeGen_Private::FStrPropertyParams NewProp_GlobalVariables_ValueProp;
-	static const UECodeGen_Private::FStrPropertyParams NewProp_GlobalVariables_Key_KeyProp;
-	static const UECodeGen_Private::FMapPropertyParams NewProp_GlobalVariables;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_Frequency;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_Volume;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_Amplitude;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_Phase;
+	static const UECodeGen_Private::FStrPropertyParams NewProp_SubspaceTransmission;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_CurrentPageIndex;
+	static void NewProp_isPlaying_SetBit(void* Obj);
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_isPlaying;
 	static const UECodeGen_Private::FIntPropertyParams NewProp_Day;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_Transmissions_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_Transmissions;
@@ -210,19 +239,31 @@ struct Z_Construct_UClass_UData_Statics
 	};
 	static const UECodeGen_Private::FClassParams ClassParams;
 };
-const UECodeGen_Private::FStrPropertyParams Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables_ValueProp = { "GlobalVariables", nullptr, (EPropertyFlags)0x0000000000000001, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 1, METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FStrPropertyParams Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables_Key_KeyProp = { "GlobalVariables_Key", nullptr, (EPropertyFlags)0x0000000000000001, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FMapPropertyParams Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables = { "GlobalVariables", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Map, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, GlobalVariables), EMapPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GlobalVariables_MetaData), NewProp_GlobalVariables_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Frequency = { "Frequency", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Frequency), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Frequency_MetaData), NewProp_Frequency_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Volume = { "Volume", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Volume), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Volume_MetaData), NewProp_Volume_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Amplitude = { "Amplitude", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Amplitude), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Amplitude_MetaData), NewProp_Amplitude_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Phase = { "Phase", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Float, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Phase), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Phase_MetaData), NewProp_Phase_MetaData) };
+const UECodeGen_Private::FStrPropertyParams Z_Construct_UClass_UData_Statics::NewProp_SubspaceTransmission = { "SubspaceTransmission", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Str, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, SubspaceTransmission), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SubspaceTransmission_MetaData), NewProp_SubspaceTransmission_MetaData) };
+const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_CurrentPageIndex = { "CurrentPageIndex", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, CurrentPageIndex), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CurrentPageIndex_MetaData), NewProp_CurrentPageIndex_MetaData) };
+void Z_Construct_UClass_UData_Statics::NewProp_isPlaying_SetBit(void* Obj)
+{
+	((UData*)Obj)->isPlaying = 1;
+}
+const UECodeGen_Private::FBoolPropertyParams Z_Construct_UClass_UData_Statics::NewProp_isPlaying = { "isPlaying", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, sizeof(bool), sizeof(UData), &Z_Construct_UClass_UData_Statics::NewProp_isPlaying_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_isPlaying_MetaData), NewProp_isPlaying_MetaData) };
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Day = { "Day", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Day), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Day_MetaData), NewProp_Day_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Transmissions_Inner = { "Transmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 1878413228
-const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Transmissions = { "Transmissions", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Transmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Transmissions_MetaData), NewProp_Transmissions_MetaData) }; // 1878413228
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Transmissions_Inner = { "Transmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 3700175850
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UData_Statics::NewProp_Transmissions = { "Transmissions", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, Transmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Transmissions_MetaData), NewProp_Transmissions_MetaData) }; // 3700175850
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UClass_UData_Statics::NewProp_PreviousTransmission = { "PreviousTransmission", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, PreviousTransmission), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PreviousTransmission_MetaData), NewProp_PreviousTransmission_MetaData) };
-const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UData_Statics::NewProp_CapturedTransmissions_Inner = { "CapturedTransmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 1878413228
-const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UData_Statics::NewProp_CapturedTransmissions = { "CapturedTransmissions", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, CapturedTransmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CapturedTransmissions_MetaData), NewProp_CapturedTransmissions_MetaData) }; // 1878413228
+const UECodeGen_Private::FStructPropertyParams Z_Construct_UClass_UData_Statics::NewProp_CapturedTransmissions_Inner = { "CapturedTransmissions", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTransmission, METADATA_PARAMS(0, nullptr) }; // 3700175850
+const UECodeGen_Private::FArrayPropertyParams Z_Construct_UClass_UData_Statics::NewProp_CapturedTransmissions = { "CapturedTransmissions", nullptr, (EPropertyFlags)0x0010000000000005, UECodeGen_Private::EPropertyGenFlags::Array, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(UData, CapturedTransmissions), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CapturedTransmissions_MetaData), NewProp_CapturedTransmissions_MetaData) }; // 3700175850
 const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UClass_UData_Statics::PropPointers[] = {
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables_ValueProp,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables_Key_KeyProp,
-	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_GlobalVariables,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Frequency,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Volume,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Amplitude,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Phase,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_SubspaceTransmission,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_CurrentPageIndex,
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_isPlaying,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Day,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Transmissions_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UData_Statics::NewProp_Transmissions,
@@ -268,13 +309,13 @@ UData::~UData() {}
 struct Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_Statics
 {
 	static constexpr FStructRegisterCompiledInInfo ScriptStructInfo[] = {
-		{ FTransmission::StaticStruct, Z_Construct_UScriptStruct_FTransmission_Statics::NewStructOps, TEXT("Transmission"), &Z_Registration_Info_UScriptStruct_FTransmission, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTransmission), 1878413228U) },
+		{ FTransmission::StaticStruct, Z_Construct_UScriptStruct_FTransmission_Statics::NewStructOps, TEXT("Transmission"), &Z_Registration_Info_UScriptStruct_FTransmission, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTransmission), 3700175850U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UData, UData::StaticClass, TEXT("UData"), &Z_Registration_Info_UClass_UData, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UData), 482478478U) },
+		{ Z_Construct_UClass_UData, UData::StaticClass, TEXT("UData"), &Z_Registration_Info_UClass_UData, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UData), 2897514967U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_3485351229(TEXT("/Script/nto"),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_3726995264(TEXT("/Script/nto"),
 	Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_Statics::ClassInfo),
 	Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_Statics::ScriptStructInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_Data_h__Script_nto_Statics::ScriptStructInfo),
 	nullptr, 0);

@@ -8,9 +8,10 @@ USTRUCT(BlueprintType)
 struct FTransmission
 {
 	GENERATED_BODY()
+
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FString Frequency;
+	int Frequency;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int StartTime;
@@ -39,7 +40,22 @@ class NTO_API UData : public UGameInstance
 	
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TMap<FString, FString> GlobalVariables;
+	int Frequency;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int Volume;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int Amplitude;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float Phase;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString SubspaceTransmission;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int CurrentPageIndex;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool isPlaying;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int Day;
