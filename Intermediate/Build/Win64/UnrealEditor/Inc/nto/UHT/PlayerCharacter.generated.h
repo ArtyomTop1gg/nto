@@ -16,8 +16,17 @@
 
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
-// ********** Begin ScriptStruct FInteractableObject ***********************************************
+// ********** Begin ScriptStruct FInteractableComponent ********************************************
 #define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_17_GENERATED_BODY \
+	friend struct Z_Construct_UScriptStruct_FInteractableComponent_Statics; \
+	NTO_API static class UScriptStruct* StaticStruct();
+
+
+struct FInteractableComponent;
+// ********** End ScriptStruct FInteractableComponent **********************************************
+
+// ********** Begin ScriptStruct FInteractableObject ***********************************************
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_46_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FInteractableObject_Statics; \
 	NTO_API static class UScriptStruct* StaticStruct();
 
@@ -26,7 +35,7 @@ struct FInteractableObject;
 // ********** End ScriptStruct FInteractableObject *************************************************
 
 // ********** Begin Class APlayerCharacter *********************************************************
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execonEscape); \
 	DECLARE_FUNCTION(execProcessTimeline); \
 	DECLARE_FUNCTION(execStartDay);
@@ -34,7 +43,7 @@ struct FInteractableObject;
 
 NTO_API UClass* Z_Construct_UClass_APlayerCharacter_NoRegister();
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_INCLASS_NO_PURE_DECLS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesAPlayerCharacter(); \
 	friend struct Z_Construct_UClass_APlayerCharacter_Statics; \
@@ -45,7 +54,7 @@ public: \
 	DECLARE_SERIALIZER(APlayerCharacter)
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_ENHANCED_CONSTRUCTORS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	APlayerCharacter(APlayerCharacter&&) = delete; \
 	APlayerCharacter(const APlayerCharacter&) = delete; \
@@ -55,13 +64,13 @@ public: \
 	NO_API virtual ~APlayerCharacter();
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_31_PROLOG
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_62_PROLOG
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_INCLASS_NO_PURE_DECLS \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_34_ENHANCED_CONSTRUCTORS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_INCLASS_NO_PURE_DECLS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_65_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

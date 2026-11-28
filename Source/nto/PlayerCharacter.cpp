@@ -8,7 +8,7 @@ APlayerCharacter::APlayerCharacter()
 	Camera->SetupAttachment(RootComponent);
 	Camera->bUsePawnControlRotation = false;
 
-	Spline = CreateDefaultSubobject<USplineComponent>(TEXT("Direction Spline"));
+	Spline = CreateDefaultSubobject<USplineComponent>(TEXT("Spline"));
 	Spline->SetupAttachment(RootComponent);
 }
 
@@ -36,10 +36,102 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (Voiceline && Voiceline->IsPlaying() && Data->GlobalVariables.Find(TEXT("Frequency")) != nullptr && Data->GlobalVariables[TEXT("Frequency")] != TransmissionFrequency)
+	if (isDrag)
 	{
-		Voiceline->Stop();
-		Voiceline->DestroyComponent();
+		if (CurrentInteraction.Type == 0)
+		{
+			ExecuteFunction();
+
+			if (CurrentInteraction.Sound)
+			{
+				UGameplayStatics::PlaySound2D(this, CurrentInteraction.Sound);
+			}
+			
+			isDrag = false;
+		}
+		else if (CurrentInteraction.Type == 1)
+		{
+			FVector WorldLocation, WorldDirection;
+			PlayerController->DeprojectMousePositionToWorld(WorldLocation, WorldDirection);
+
+			FVector WorldCoordinates = CurrentActor->GetActorLocation();
+
+			FVector NewLocation = FMath::ClosestPointOnLine(CurrentInteraction.Start, CurrentInteraction.End, WorldLocation + WorldDirection * CurrentDistance - WorldCoordinates);
+
+			CurrentValue = FVector::Dist(CurrentInteraction.Start, NewLocation) / FVector::Dist(CurrentInteraction.Start, CurrentInteraction.End);
+
+			if (CurrentInteraction.Step != 0)
+			{
+				CurrentValue = FMath::GridSnap(CurrentValue, CurrentInteraction.Step);
+
+				NewLocation = (CurrentInteraction.End - CurrentInteraction.Start) * CurrentValue + CurrentInteraction.Start;
+
+				if (CurrentInteraction.Sound && PreviousValue != CurrentValue)
+				{
+					UGameplayStatics::PlaySound2D(this, CurrentInteraction.Sound);
+				}
+			}
+
+			CurrentComponent->SetRelativeLocation(NewLocation);
+
+			PreviousValue = CurrentValue;
+
+			if (CurrentInteraction.UpdateInRealTime)
+			{
+				ExecuteFunction();
+			}
+		}
+		else if (CurrentInteraction.Type == 2)
+		{
+			FVector WorldLocation, WorldDirection;
+			PlayerController->DeprojectMousePositionToWorld(WorldLocation, WorldDirection);
+
+			FVector WorldCoordinates = CurrentActor->GetActorLocation();
+
+			FVector Axis = CurrentInteraction.RotationAxis - CurrentInteraction.Center;
+			FVector A = CurrentInteraction.BottomAxis - CurrentInteraction.Center;
+			FVector B = WorldLocation + WorldDirection * CurrentDistance - WorldCoordinates - CurrentInteraction.Center;
+			B = B - FVector::DotProduct(B, Axis) * Axis;
+
+			CurrentValue = acos(FVector::DotProduct(A,B)/(A.Length() * B.Length()));
+
+			float Side = FVector::DotProduct(FVector::CrossProduct(A, B), Axis);
+
+			if (Side < 0)
+			{
+				CurrentValue = 2 * PI - CurrentValue;
+			}
+			
+			if (CurrentInteraction.Step != 0)
+			{
+				CurrentValue = FMath::GridSnap(CurrentValue, CurrentInteraction.Step);
+
+				if (CurrentInteraction.Sound && PreviousValue != CurrentValue)
+				{
+					UGameplayStatics::PlaySound2D(this, CurrentInteraction.Sound);
+				}
+			}
+
+			CurrentComponent->AddRelativeRotation(FQuat((CurrentInteraction.RotationAxis - CurrentInteraction.Center), CurrentValue - PreviousValue));
+
+			PreviousValue = CurrentValue;
+
+			CurrentValue = CurrentValue / 2 / PI;
+
+			if (CurrentInteraction.UpdateInRealTime)
+			{
+				ExecuteFunction();
+			}
+		}
+	}
+
+	if (Voiceline.IsValid() && Voiceline->IsPlaying())
+	{
+		if (Data->GlobalVariables[TEXT("Frequency")] != TransmissionFrequency)
+		{
+			Voiceline->Stop();
+			Voiceline->DestroyComponent();
+		}
 	}
 
 	if (Timeline.IsPlaying())
@@ -52,7 +144,9 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	PlayerInputComponent->BindAction("Click", IE_Released, this, &APlayerCharacter::onClick);
+	PlayerInputComponent->BindAction("Click", IE_Pressed, this, &APlayerCharacter::onClick);
+	PlayerInputComponent->BindAction("Click", IE_Released, this, &APlayerCharacter::onRelease);
+
 	PlayerInputComponent->BindAction("Escape", IE_Released, this, &APlayerCharacter::onEscape);
 }
 
@@ -90,7 +184,8 @@ void APlayerCharacter::onTimer()
 		{
 			if (Data->GlobalVariables[TEXT("Frequency")] == Transmission.Frequency && (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != Transmission.Voiceline || Data->CapturedTransmissions.Last().StartTime != Transmission.StartTime))
 			{
-				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, FCString::Atof(*Data->GlobalVariables[TEXT("Volume")]), 1);
+				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, FCString::Atof(*Data->GlobalVariables[TEXT("Volume")]));
+
 				TransmissionFrequency = Data->GlobalVariables[TEXT("Frequency")];
 
 				Data->CapturedTransmissions.Add(Transmission);
@@ -134,6 +229,19 @@ void APlayerCharacter::ProcessTimeline(float Value)
 	Camera->SetWorldLocation(Spline->GetLocationAtDistanceAlongSpline(Value * length, ESplineCoordinateSpace::World));
 }
 
+void APlayerCharacter::ExecuteFunction()
+{
+	if (CurrentActor)
+	{
+		UFunction* InteractableFunction = CurrentActor->FindFunction(CurrentInteraction.FunctionName);
+
+		if (InteractableFunction)
+		{
+			CurrentActor->ProcessEvent(InteractableFunction, &CurrentValue);
+		}
+	}
+}
+
 void APlayerCharacter::onClick()
 {
 	FVector WorldLocation, WorldDirection;
@@ -144,6 +252,7 @@ void APlayerCharacter::onClick()
 	if (Data->GlobalVariables[TEXT("isPlaying")] == TEXT("true") && GetWorld()->LineTraceSingleByChannel(HitResult, WorldLocation, WorldLocation + WorldDirection * 1000, ECC_Visibility, FCollisionQueryParams()))
 	{
 		AActor* OverlappedActor = HitResult.GetActor();
+		UPrimitiveComponent* OverlappedComponent = HitResult.GetComponent();
 
 		for (FInteractableObject Object : Objects)
 		{
@@ -158,8 +267,6 @@ void APlayerCharacter::onClick()
 				{
 					Widget = CreateWidget<UUserWidget>(PlayerController, Object.Widget);
 					Widget->AddToViewport();
-
-					break;
 				}
 
 				if (Object.canZoom && Camera->GetComponentLocation() == CameraStart)
@@ -177,9 +284,39 @@ void APlayerCharacter::onClick()
 					NewObjectWidget = CreateWidget<UUserWidget>(PlayerController, ObjectWidget);
 					NewObjectWidget->AddToViewport();
 				}
+
+				if (Camera->GetComponentLocation() != CameraStart)
+				{
+					for (FInteractableComponent Component : Object.Components)
+					{
+						if (OverlappedComponent->GetName() == Component.ComponentName)
+						{
+							CurrentInteraction = Component;
+							CurrentComponent = OverlappedComponent;
+							CurrentActor = OverlappedActor;
+							CurrentDistance = HitResult.Distance;
+
+							isDrag = true;
+
+							break;
+						}
+					}
+				}
+
+				break;
 			}
 		}
 	}
+}
+
+void APlayerCharacter::onRelease()
+{
+	if (CurrentInteraction.Type != 0)
+	{
+		ExecuteFunction();
+	}
+
+	isDrag = false;
 }
 
 void APlayerCharacter::onEscape()
