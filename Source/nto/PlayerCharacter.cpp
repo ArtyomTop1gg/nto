@@ -25,7 +25,7 @@ void APlayerCharacter::BeginPlay()
 	}
 
 	PlayerController->bShowMouseCursor = true;
-
+	
 	Data = Cast<UData>(GetWorld()->GetGameInstance());
 
 	if (!Data)
@@ -56,8 +56,7 @@ void APlayerCharacter::BeginPlay()
 		UE_LOG(LogTemp, Error, TEXT("Incorrect WorkTime value. Value will be counted as positive"));
 	}
 
-	//delete this when shipping
-	StartDay();
+	CreateWidget<UUserWidget>(PlayerController, MainMenuWidget)->AddToViewport();
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
@@ -149,7 +148,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 			{
 				CurrentValue = FMath::GridSnap(CurrentValue, CurrentInteraction.Step);
 
-				if (CurrentInteraction.Sound && PreviousValue != CurrentValue)
+				if (CurrentInteraction.Sound && !FMath::IsNearlyEqual(CurrentValue, PreviousValue, CurrentInteraction.Step * 0.5))
 				{
 					UGameplayStatics::PlaySound2D(this, CurrentInteraction.Sound);
 				}
@@ -203,24 +202,135 @@ void APlayerCharacter::StartDay()
 
 	Time = 0;
 
+	Data->SubspaceTransmission = TEXT("");
+
 	Data->CapturedTransmissions.Empty();
 	Data->Transmissions.Empty();
 
-	int i = 0;
-
-	for (FTransmission Transmission : Config->Transmissions)
+	if (Data->PreviousTransmission != 10 || Data->Day != 4)
 	{
-		if ((Transmission.PreviousTransmission == Data->PreviousTransmission || Transmission.PreviousTransmission == -1) && Data->Day == Transmission.Day)
+		int i = 0;
+
+		for (FTransmission Transmission : Config->Transmissions)
 		{
-			Data->Transmissions.Add(Transmission);
+			if ((Transmission.PreviousTransmission == Data->PreviousTransmission || Transmission.PreviousTransmission == -1) && Data->Day == Transmission.Day)
+			{
+				Data->Transmissions.Add(Transmission);
+			}
+
+			i++;
 		}
 
-		i++;
+		GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &APlayerCharacter::onTimer, 1, true);
+
+		Data->Day++;
+	}
+	else
+	{
+		EndGame(3);
+	}
+}
+
+void APlayerCharacter::EndDay(FString Transmission)
+{
+	Data->isPlaying = false;
+
+	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+
+	onEscape();
+
+	if (Data->Day == abs(Config->Days))
+	{
+		const TArray<int> Endings = {-1, 12, 13};
+
+		if (Endings.Contains(Data->PreviousTransmission))
+		{
+			EndGame(Endings.Find(Data->PreviousTransmission));
+			return;
+		}
 	}
 
-	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &APlayerCharacter::onTimer, 1, true);
+	if (Transmission == TEXT(""))
+	{
+		Data->Fine++;
 
-	Data->Day++;
+		if (Data->Fine == 3)
+		{
+			EndGame(0);
+			return;
+		}
+	}
+	else
+	{
+		bool isRight = false;
+
+		for (FTransmission PossibleTransmission : Data->Transmissions)
+		{
+			if (PossibleTransmission.isStory && StringPercentage(Transmission, PossibleTransmission.Subtitles) >= 0.9)
+			{
+				isRight = true;
+
+				for (int i = 0; i < Config->Transmissions.Num(); i++)
+				{
+					if (Config->Transmissions[i].Subtitles == PossibleTransmission.Subtitles && Data->PreviousTransmission != 10)
+					{
+						Data->PreviousTransmission = i;
+						break;
+					}
+				}
+			}
+		}
+
+		if (!isRight)
+		{
+			Data->Fine++;
+		}
+
+		if (Data->Fine == 3)
+		{
+			EndGame(0);
+			return;
+		}
+	}
+
+	CreateWidget<UUserWidget>(PlayerController, NewDayWidget)->AddToViewport();
+}
+
+void APlayerCharacter::EndGame(int Ending)
+{
+	Data->Ending = Ending;
+	Data->Day = 0;
+	Data->Fine = 0;
+	Data->PreviousTransmission = -1;
+
+	CreateWidget<UUserWidget>(PlayerController, GameEndWidget)->AddToViewport();
+}
+
+float APlayerCharacter::StringPercentage(FString FirstString, FString SecondString)
+{
+	if (FirstString == SecondString)
+	{
+		return 1;
+	}
+	else
+	{
+		TArray<FString> FirstStringArray;
+		FirstString.ToLower().ParseIntoArray(FirstStringArray, TEXT(" "));
+		TArray<FString> SecondStringArray;
+		SecondString.ToLower().ParseIntoArray(SecondStringArray, TEXT(" "));
+
+		int N = 0;
+
+		for (FString Word : SecondStringArray)
+		{
+			if (FirstStringArray.Contains(Word))
+			{
+				N++;
+			}
+		}
+
+		return float(N) / float(SecondStringArray.Num());
+	}
 }
 
 void APlayerCharacter::onTimer()
@@ -231,11 +341,27 @@ void APlayerCharacter::onTimer()
 		{
 			if (Data->Frequency == Transmission.Frequency && (Data->CapturedTransmissions.Num() == 0 || Data->CapturedTransmissions.Last().Voiceline != Transmission.Voiceline || Data->CapturedTransmissions.Last().StartTime != Transmission.StartTime))
 			{
-				Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, Data->Volume / 100);
+				FString FrequencyString = FString::FromInt(Data->Frequency);
 
-				TransmissionFrequency = Data->Frequency;
+				if (!Transmission.isJammed || (int(Data->Phase * 10) == FCString::Atoi(*FrequencyString.Mid(FrequencyString.Len() - 2, 1)) && Data->Amplitude == Data->Frequency / 25 * 3))
+				{
+					Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, Data->Volume / 100);
 
-				Data->CapturedTransmissions.Add(Transmission);
+					TransmissionFrequency = Data->Frequency;
+
+					Data->CapturedTransmissions.Add(Transmission);
+				}
+				else
+				{
+					Voiceline = UGameplayStatics::SpawnSound2D(this, Transmission.Voiceline, Data->Volume / 100);
+
+					TransmissionFrequency = Data->Frequency;
+
+					FTransmission CorruptedTransmission = Transmission;
+					CorruptedTransmission.Subtitles = TEXT("@~@#@~#~@##~@~@");
+
+					Data->CapturedTransmissions.Add(CorruptedTransmission);
+				}
 			}
 
 			if (Transmission.isRepeating)
@@ -247,23 +373,7 @@ void APlayerCharacter::onTimer()
 
 	if (Time == abs(Config->WorkTime))
 	{
-		if (Data->Day == abs(Config->Days))
-		{
-			Data->Day = 0;
-			Data->PreviousTransmission = -1;
-
-			CreateWidget<UUserWidget>(PlayerController, GameEndWidget)->AddToViewport();
-		}
-		else
-		{
-			CreateWidget<UUserWidget>(PlayerController, NewDayWidget)->AddToViewport();
-		}
-
-		onEscape();
-
-		Data->isPlaying = false;
-
-		GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+		EndDay(TEXT(""));
 	}
 
 	Time++;
@@ -325,7 +435,7 @@ void APlayerCharacter::onClick()
 
 				if (Object.canZoom && Camera->GetComponentLocation() == CameraStart)
 				{
-					Spline->SetLocationAtSplinePoint(1, Object.ZoomPoint, ESplineCoordinateSpace::World, false);
+					Spline->SetLocationAtSplinePoint(1, Object.ZoomPoint, ESplineCoordinateSpace::World);
 
 					FOnTimelineFloat ProgressFunction;
 					ProgressFunction.BindUFunction(this, FName("ProcessTimeline"));

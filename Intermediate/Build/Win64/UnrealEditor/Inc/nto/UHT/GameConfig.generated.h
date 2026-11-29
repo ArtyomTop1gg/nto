@@ -26,7 +26,7 @@ struct FInteractableComponent;
 // ********** End ScriptStruct FInteractableComponent **********************************************
 
 // ********** Begin ScriptStruct FInteractableObject ***********************************************
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_41_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_47_GENERATED_BODY \
 	friend struct Z_Construct_UScriptStruct_FInteractableObject_Statics; \
 	NTO_API static class UScriptStruct* StaticStruct();
 
@@ -37,7 +37,7 @@ struct FInteractableObject;
 // ********** Begin Class UGameConfig **************************************************************
 NTO_API UClass* Z_Construct_UClass_UGameConfig_NoRegister();
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_61_INCLASS_NO_PURE_DECLS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_70_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUGameConfig(); \
 	friend struct Z_Construct_UClass_UGameConfig_Statics; \
@@ -48,7 +48,7 @@ public: \
 	DECLARE_SERIALIZER(UGameConfig)
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_61_ENHANCED_CONSTRUCTORS \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_70_ENHANCED_CONSTRUCTORS \
 	/** Standard constructor, called after all reflected properties have been initialized */ \
 	NO_API UGameConfig(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get()); \
 	/** Deleted move- and copy-constructors, should never be used */ \
@@ -60,12 +60,12 @@ public: \
 	NO_API virtual ~UGameConfig();
 
 
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_58_PROLOG
-#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_61_GENERATED_BODY \
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_67_PROLOG
+#define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_70_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_61_INCLASS_NO_PURE_DECLS \
-	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_61_ENHANCED_CONSTRUCTORS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_70_INCLASS_NO_PURE_DECLS \
+	FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_GameConfig_h_70_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

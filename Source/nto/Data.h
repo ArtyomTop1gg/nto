@@ -28,7 +28,13 @@ public:
 	int PreviousTransmission = -1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FText Subtitles;
+	bool isStory;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool isJammed;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (Multiline = "true"))
+	FString Subtitles;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USoundBase* Voiceline;
 };
@@ -59,6 +65,12 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int Day;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int Fine;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int Ending;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FTransmission> Transmissions;

@@ -15,22 +15,28 @@ public:
 	FString ComponentName;
 	UPROPERTY(EditAnywhere)
 	FName FunctionName;
+
 	UPROPERTY(EditAnywhere)
 	bool UpdateInRealTime;
+
 	UPROPERTY(EditAnywhere)
 	int Type;
+
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 1"))
 	FVector Start;
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 1"))
 	FVector End;
+
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 2"))
 	FVector Center;
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 2"))
 	FVector RotationAxis;
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 2"))
 	FVector BottomAxis;
+
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "Type == 1 || Type == 2"))
 	float Step;
+
 	UPROPERTY(EditAnywhere)
 	USoundBase* Sound;
 };
@@ -43,14 +49,17 @@ struct FInteractableObject
 public:
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<AActor> Object;
+
 	UPROPERTY(EditAnywhere)
 	bool isWidget;
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "isWidget"))
 	TSubclassOf<UUserWidget> Widget;
+
 	UPROPERTY(EditAnywhere)
 	bool canZoom;
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "canZoom"))
 	FVector ZoomPoint;
+
 	UPROPERTY(EditAnywhere, meta = (EditCondition = "!isWidget"))
 	TArray<FInteractableComponent> Components;
 };

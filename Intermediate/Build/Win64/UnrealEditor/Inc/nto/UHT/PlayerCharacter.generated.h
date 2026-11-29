@@ -20,6 +20,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 #define FID_Users_User_Documents_Unreal_Projects_nto_Source_nto_PlayerCharacter_h_18_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execonEscape); \
 	DECLARE_FUNCTION(execProcessTimeline); \
+	DECLARE_FUNCTION(execEndDay); \
 	DECLARE_FUNCTION(execStartDay);
 
 

@@ -45,6 +45,8 @@ protected:
 	FVector CameraStart;
 
 	UPROPERTY(EditAnywhere)
+	TSubclassOf<UUserWidget> MainMenuWidget;
+	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> NewDayWidget;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> GameEndWidget;
@@ -77,6 +79,12 @@ protected:
 
 	UFUNCTION(BlueprintCallable)
 	void StartDay();
+	UFUNCTION(BlueprintCallable)
+	void EndDay(FString Transmission);
+
+	void EndGame(int Ending);
+
+	float StringPercentage(FString FirstString, FString SecondString);
 
 	void onTimer();
 
